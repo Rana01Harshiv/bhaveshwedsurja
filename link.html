@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="gu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>મહેમાનની લિંક બનાવો</title>
+<style>
+@font-face{font-family:Rasa;src:url(fonts/rasa-gujarati-400-normal.woff2);unicode-range:U+0A80-0AFF,U+200C-200D}
+*{box-sizing:border-box}body{margin:0;background:#2f0a14;color:#ffeecb;font:20px/1.5 Rasa,serif}main{max-width:680px;margin:auto;padding:40px 18px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}textarea{width:100%;height:170px;margin:12px 0;padding:14px;font:20px/1.5 Rasa,serif;border:2px solid #e3b04b;background:#fffaf0;color:#3a0713}
+button,a{font:600 18px Rasa,serif;padding:11px 18px;border:1.5px solid #e3b04b;border-radius:4px;background:none;color:#ffe3a0;text-decoration:none;cursor:pointer}button.m{background:#e3b04b;color:#3a0713}
+li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 0;border-top:1px solid #e3b04b66}li b{flex:1 1 200px}ul{list-style:none;padding:0;margin-top:26px}
+:focus-visible{outline:3px solid #ffe3a0;outline-offset:3px}
+</style></head><body><main>
+<h1>મહેમાનના નામ સાથે લિંક બનાવો</h1><p>દરેક લાઇનમાં એક નામ લખો. કવર પર તે નામ દેખાશે.<br>Write one guest name per line. The name appears on the envelope.</p>
+<textarea id="n" aria-label="Guest names" placeholder="રમેશભાઈ પરિવાર"></textarea><button class="m" id="go">લિંક બનાવો / Create links</button><ul id="o"></ul></main>
+<script>
+const o=document.getElementById('o');
+document.getElementById('go').onclick=()=>{o.textContent='';
+ const base=new URL('./',location.href.split(/[?#]/)[0]).href;
+ document.getElementById('n').value.split('\n').map(s=>s.trim()).filter(Boolean).forEach(n=>{
+  const url=base+'?to='+encodeURIComponent(n),text='Dear '+n+',\nYou are warmly invited to the wedding of Bhavesh & Urja.\nભાવેશ અને ઊર્જાના શુભ લગ્નમાં આપને ભાવભર્યું આમંત્રણ.\n'+url;
+  const li=document.createElement('li'),b=document.createElement('b'),w=document.createElement('a'),c=document.createElement('button');
+  b.textContent=n;w.textContent='WhatsApp';w.href='https://wa.me/?text='+encodeURIComponent(text);w.target='_blank';w.rel='noopener';
+  c.textContent='કૉપિ / Copy';c.onclick=async()=>{try{await navigator.clipboard.writeText(text);c.textContent='કૉપિ થઈ ગયું / Copied'}catch(e){prompt('Copy',text)}};
+  li.append(b,w,c);o.append(li)})};
+</script></body></html>
